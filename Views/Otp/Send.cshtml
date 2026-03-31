@@ -1,0 +1,61 @@
+@model OtpViewModel
+@{ ViewBag.Title = "Send OTP via WhatsApp"; }
+
+<div class="otp-card">
+    <div class="card-icon">&#128241;</div>
+    <h2 class="card-title">WhatsApp Verification</h2>
+    <p class="card-subtitle">Enter your WhatsApp number to receive a one-time password</p>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert @(Model.IsSuccess ? "alert-success" : "alert-error")">
+            <span>@(Model.IsSuccess ? "✓" : "✕")</span> @Model.Message
+        </div>
+    }
+
+    <form method="post" asp-action="Send">
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <label class="form-label">WhatsApp Phone Number</label>
+            <div class="phone-row" style="display:flex; gap:8px;">
+                <select id="countryCode" class="form-input" style="width:140px; flex-shrink:0;">
+                    <option value="+91">🇮🇳 IN +91</option>
+                    <option value="+1">🇺🇸 US +1</option>
+                    <option value="+44">🇬🇧 UK +44</option>
+                    <option value="+971">🇦🇪 UAE +971</option>
+                    <option value="+61">🇦🇺 AU +61</option>
+                    <option value="+65">🇸🇬 SG +65</option>
+                    <option value="+49">🇩🇪 DE +49</option>
+                    <option value="+33">🇫🇷 FR +33</option>
+                </select>
+                <input type="tel" id="localPhone" class="form-input"
+                       placeholder="9876543210" inputmode="tel"
+                       style="flex:1; min-width:0;"
+                       required />
+            </div>
+            <input type="hidden" asp-for="PhoneNumber" id="PhoneNumber" />
+        </div>
+
+        <div class="wa-notice">
+            <span style="font-size:18px;flex-shrink:0">&#128172;</span>
+            <span>For Twilio sandbox, first send
+                <strong>"join &lt;sandbox-keyword&gt;"</strong>
+                to the Twilio WhatsApp number from your phone.</span>
+        </div>
+
+        <button type="submit" class="btn-primary" onclick="buildPhone()">
+            <span>&#10003;</span> <span>Send OTP via WhatsApp</span>
+        </button>
+    </form>
+    <p class="help-text">OTP valid for 5 minutes &bull; Max 3 attempts</p>
+</div>
+
+@section Scripts {
+<script>
+    function buildPhone() {
+        var cc    = document.getElementById('countryCode').value;
+        var local = document.getElementById('localPhone').value.trim().replace(/^0+/, '');
+        document.getElementById('PhoneNumber').value = cc + local;
+    }
+</script>
+}

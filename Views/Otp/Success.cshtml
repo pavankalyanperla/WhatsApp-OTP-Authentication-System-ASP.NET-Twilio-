@@ -1,0 +1,15 @@
+@model OtpViewModel
+@using WhatsAppOTP_Core.Services
+@{ ViewBag.Title = "Verified!"; }
+
+<div class="otp-card success-card">
+    <div class="checkmark-circle"><span class="checkmark">&#10003;</span></div>
+    <h2 class="card-title">Verified via WhatsApp!</h2>
+    <p class="card-subtitle">
+        Number <strong>@PhoneHelper.MaskPhone(Model.PhoneNumber)</strong>
+        has been verified successfully.<br/>You're all set!
+    </p>
+    <a href="/Otp/Send" class="btn-primary" style="display:inline-flex;margin-top:20px;text-decoration:none;">
+        Start Over
+    </a>
+</div>
